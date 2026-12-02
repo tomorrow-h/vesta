@@ -1,0 +1,263 @@
+@scope (.company-content) {
+/* ========================================
+   PRODUCT TOOLBAR
+======================================== */
+
+.product-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin-bottom: 25px;
+}
+
+/* Result count */
+
+.toolbar-result {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+.toolbar-result strong {
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+/* Toolbar actions */
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Search */
+
+.toolbar-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 245px;
+    height: 40px;
+    padding: 0 12px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+
+    background: var(--color-surface);
+
+    transition: var(--transition);
+}
+
+.toolbar-search:focus-within {
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(185, 149, 94, .1);
+}
+
+.toolbar-search input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    padding: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: var(--color-text);
+    font-family: var(--font-primary);
+    font-size: 12px;
+}
+
+.toolbar-search input::placeholder {
+    color: #999;
+}
+
+.toolbar-search span {
+    flex-shrink: 0;
+
+    color: var(--color-text-secondary);
+    font-size: 21px;
+    line-height: 1;
+}
+
+/* Sort select */
+
+.toolbar-actions select {
+    height: 40px;
+    min-width: 165px;
+    padding: 0 30px 0 12px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    outline: none;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    font-family: var(--font-primary);
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.toolbar-actions select:focus {
+    border-color: var(--color-secondary);
+}
+
+/* View switch */
+
+.view-switch {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    padding: 3px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+
+    background: #f2f0ec;
+}
+
+.view-switch button {
+    display: grid;
+    place-items: center;
+
+    width: 33px;
+    height: 32px;
+    padding: 0;
+
+    border: none;
+    border-radius: 2px;
+
+    background: transparent;
+    color: var(--color-text-secondary);
+
+    font-size: 17px;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.view-switch button:hover {
+    color: var(--color-primary);
+}
+
+.view-switch button.active {
+    background: var(--color-surface);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Mobile filter button */
+
+.mobile-filter-button {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    height: 40px;
+    padding: 0 13px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+
+    background: var(--color-surface);
+    color: var(--color-primary);
+
+    font-family: var(--font-primary);
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.mobile-filter-button:hover {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+}
+
+/* ========================================
+   RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+    .toolbar-search {
+        width: 200px;
+    }
+
+    .toolbar-actions select {
+        min-width: 145px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 900px) {
+    .product-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .toolbar-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .mobile-filter-button {
+        display: inline-flex;
+    }
+
+    .toolbar-search {
+        flex: 1;
+        width: auto;
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 600px) {
+    .product-toolbar {
+        gap: 13px;
+        margin-bottom: 20px;
+    }
+
+    .toolbar-actions {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    .toolbar-search {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: 100%;
+    }
+
+    .mobile-filter-button {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .toolbar-actions select {
+        grid-column: 2;
+        grid-row: 2;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .view-switch {
+        display: none;
+    }
+}
+}

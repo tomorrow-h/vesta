@@ -1,0 +1,92 @@
+/* Reserve the scrollbar track across short and long admin routes. */
+html:has(.tailadmin-root) {
+  scrollbar-gutter: stable;
+}
+.tailadmin-root {
+  --admin-bg: var(--color-gray-50);
+  --admin-surface: var(--color-white);
+  --admin-surface-muted: var(--color-gray-100);
+  --admin-text: var(--color-gray-800);
+  --admin-text-muted: var(--color-gray-500);
+  --admin-border: var(--color-gray-200);
+  --admin-primary: var(--color-brand-500);
+  --admin-primary-hover: var(--color-brand-600);
+  --admin-success: var(--color-green-600);
+  --admin-danger: var(--color-red-600);
+  --admin-color-scheme: light;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  color-scheme: var(--admin-color-scheme);
+}
+.tailadmin-root[data-color-scheme="dark"] {
+  --admin-bg: var(--color-gray-900);
+  --admin-surface: var(--color-gray-800);
+  --admin-surface-muted: var(--color-gray-700);
+  --admin-text: var(--color-gray-100);
+  --admin-text-muted: var(--color-gray-400);
+  --admin-border: var(--color-gray-700);
+  --admin-success: var(--color-green-400);
+  --admin-danger: var(--color-red-400);
+  --admin-color-scheme: dark;
+}
+.admin-page,
+.admin-business {
+  color: var(--admin-text);
+}
+.admin-page {
+  background: var(--admin-bg);
+  min-width: 0;
+  max-width: 1536px;
+  width: 100%;
+  container-type: inline-size;
+}
+.tailadmin-root [data-slot="sidebar-inset"] {
+  min-width: 0;
+}
+.admin-page > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.admin-surface,
+.admin-page [data-slot="card"],
+.admin-page [data-slot="metric-card"] {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-border);
+}
+.admin-surface {
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+.admin-text-muted {
+  color: var(--admin-text-muted);
+}
+.admin-brand {
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.admin-brand__logo {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  max-height: 2.75rem;
+  object-fit: contain;
+  flex: 0 0 2.75rem;
+}
+.admin-brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  color: var(--admin-text);
+}
+.admin-brand__text strong {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+}
+.admin-brand__text > span {
+  font-size: 0.75rem;
+  color: var(--admin-text-muted);
+}

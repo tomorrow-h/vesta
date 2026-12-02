@@ -1,0 +1,336 @@
+@scope (.admin-business) {
+  .order-management {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .order-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 26px;
+  }
+
+  .order-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+  }
+
+  .order-page-heading h1 {
+    margin: 0;
+  }
+
+  .order-page-heading p {
+    margin: 7px 0 0;
+  }
+
+  .order-refresh-btn {
+    height: 42px;
+    padding: 0 17px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .order-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .order-refresh-btn span {
+    margin-right: 6px;
+  }
+
+  .order-stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .order-stat-card {
+    padding: 19px 21px;
+  }
+
+  .order-stat-card span {
+    display: block;
+    margin-bottom: 9px;
+  }
+
+  .order-panel {
+    overflow: hidden;
+  }
+
+  .order-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .order-table {
+    width: 100%;
+    min-width: 1050px;
+    text-align: left;
+  }
+
+  .order-table th {
+    padding: 14px 15px;
+    white-space: nowrap;
+  }
+
+  .order-table td {
+    padding: 15px;
+    vertical-align: middle;
+  }
+
+  .order-table tbody tr {
+    transition: background 0.15s;
+  }
+
+  .order-code {
+    white-space: nowrap;
+  }
+
+  .order-customer {
+    display: block;
+  }
+
+  .order-table td small {
+    display: block;
+    margin-top: 4px;
+  }
+
+  .order-money {
+    white-space: nowrap;
+  }
+
+  .order-badge,
+  .payment-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    white-space: nowrap;
+  }
+
+  .order-detail-btn {
+    padding: 7px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .order-table-message {
+    height: 150px;
+    text-align: center !important;
+  }
+
+  .order-spinner {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    margin-right: 9px;
+    vertical-align: middle;
+    animation: order-spin 0.7s linear infinite;
+  }
+
+  @keyframes order-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .order-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+  }
+
+  .order-pagination > div {
+    display: flex;
+    gap: 8px;
+  }
+
+  .order-pagination button:not([data-slot]) {
+    height: 34px;
+    padding: 0 12px;
+    cursor: pointer;
+  }
+
+  .order-pagination button:not([data-slot]):disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .order-alert {
+    margin: 15px 20px;
+    padding: 12px 14px;
+  }
+
+  .order-alert-error button:not([data-slot]) {
+    margin-left: 10px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  /* Modal chi tiết đơn hàng */
+
+  .order-dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .order-dialog-body {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .order-modal-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 7rem;
+  }
+
+  .order-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .order-detail-section {
+    min-width: 0;
+  }
+
+  .order-detail-grid .order-detail-section {
+    padding: 0.875rem 1rem;
+    background: var(--admin-surface-muted);
+    border-radius: 0.75rem;
+  }
+
+  .order-detail-section h3 {
+    margin: 0 0 0.5rem;
+    font-weight: 650;
+  }
+
+  .order-info-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 0.25rem 0;
+  }
+
+  .order-info-line > span {
+    color: var(--admin-text-muted);
+  }
+
+  .order-info-line > strong {
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .order-items-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--admin-border);
+    border-radius: 0.75rem;
+  }
+
+  .order-items-table {
+    width: 100%;
+    min-width: 570px;
+  }
+
+  .order-items-table th {
+    padding: 10px;
+    text-align: left;
+  }
+
+  .order-items-table td {
+    padding: 11px 10px;
+  }
+
+  .order-total-box {
+    width: min(100%, 24rem);
+    justify-self: end;
+    padding: 0.5rem 1rem;
+    background: var(--admin-surface-muted);
+    border-radius: 0.75rem;
+  }
+
+  .order-total-box > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 7px 0;
+  }
+
+  .order-total-box .order-grand-total {
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--admin-border);
+    font-weight: 650;
+  }
+
+  .order-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--admin-border);
+  }
+
+  .order-actions > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .order-actions button:not([data-slot]) {
+    min-height: 36px;
+    padding: 0 13px;
+    cursor: pointer;
+  }
+
+  .order-actions button:not([data-slot]):disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 768px) {
+    .order-page-heading {
+      align-items: flex-start;
+    }
+
+    .order-stat-row {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .order-stat-card {
+      padding: 14px 17px;
+    }
+
+    .order-detail-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .order-page-heading {
+      flex-direction: column;
+    }
+
+    .order-refresh-btn {
+      width: 100%;
+    }
+
+    .order-pagination {
+      padding: 12px;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+    "require": {
+        "vlucas/phpdotenv": "^5.8",
+        "zircote/swagger-php": "^7.1",
+        "cloudinary/cloudinary_php": "^3.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "scripts": {
+        "db:setup": "@php scripts/setup-database.php",
+        "check:repo": "php scripts/test-repositories.php",
+        "check:schema": "php scripts/check-schema.php",
+        "check:seed": "php scripts/test-data-generator.php",
+        "seed:sample": "php scripts/generate-sample-data.php",
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "@routes:compile",
+            "@php scripts/serve.php"
+        ],
+        "check:server": "php scripts/test-server-config.php",
+        "check:users": "php scripts/test-admin-users.php",
+        "routes:compile": "@php scripts/compile-routes.php",
+        "docs:openapi": "@php scripts/generate-openapi.php"
+    }
+}

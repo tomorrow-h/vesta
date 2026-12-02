@@ -1,0 +1,136 @@
+@scope (.company-content) {
+.not-found {
+    width: 100%;
+    min-height: 500px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 70px 24px;
+
+    background: #f3f1ed;
+    text-align: center;
+}
+
+.not-found-content {
+    width: 100%;
+    max-width: 650px;
+}
+
+.not-found-code {
+    display: block;
+
+    color: #ded7c9;
+
+    font-family: var(--font-primary);
+    font-size: clamp(120px, 18vw, 190px);
+    font-weight: 400;
+    line-height: 0.85;
+    letter-spacing: -8px;
+}
+
+.not-found-content h1 {
+    margin: 18px 0 0;
+
+    color: #1d2924;
+
+    font-family: var(--font-primary);
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 700;
+}
+
+.not-found-divider {
+    display: block;
+
+    width: 55px;
+    height: 2px;
+
+    margin: 16px auto;
+
+    background: #c5a878;
+}
+
+.not-found-content p {
+    max-width: 550px;
+    margin: 0 auto;
+
+    color: #858780;
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Buttons */
+
+.not-found-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    margin-top: 28px;
+}
+
+.not-found-button {
+    min-width: 165px;
+    padding: 13px 22px;
+
+    border: 1px solid #183b31;
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.not-found-button:hover {
+    transform: translateY(-2px);
+}
+
+/* Primary */
+
+.not-found-button.primary {
+    color: #ffffff;
+    background: #183b31;
+}
+
+.not-found-button.primary:hover {
+    background: #285344;
+}
+
+/* Secondary */
+
+.not-found-button.secondary {
+    color: #183b31;
+    background: transparent;
+}
+
+.not-found-button.secondary:hover {
+    color: #ffffff;
+    background: #183b31;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .not-found {
+        min-height: 420px;
+        padding: 55px 20px;
+    }
+
+    .not-found-code {
+        letter-spacing: -4px;
+    }
+
+    .not-found-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .not-found-button {
+        width: 100%;
+    }
+}
+}

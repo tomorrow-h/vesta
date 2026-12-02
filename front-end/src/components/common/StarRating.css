@@ -1,0 +1,112 @@
+/* Dùng chung cho trang khách và admin; màu theo currentColor của phần tử cha. */
+.star-rating {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    /* Không bị kéo giãn khi nằm trong grid/flex: % tô màu tính theo đúng 5 sao. */
+    justify-self: start;
+    align-self: center;
+    width: max-content;
+    line-height: 0;
+    vertical-align: middle;
+    color: #c8963e;
+}
+
+.star-rating svg,
+.star-input svg {
+    width: var(--star-size, 16px);
+    height: var(--star-size, 16px);
+    fill: currentColor;
+}
+
+.star-rating__base {
+    display: inline-flex;
+    opacity: 0.22;
+}
+
+/* Không dùng gap: phần trăm tô màu phải tương ứng đúng số sao. */
+.star-rating svg {
+    flex-shrink: 0;
+    padding: 0 1px;
+    box-sizing: content-box;
+}
+
+.star-rating__fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: inline-flex;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.star-input {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.star-input__legend {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.star-input__stars {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.star-input__star {
+    position: relative;
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 6px;
+    color: #d9cfc2;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.star-input__star.is-active {
+    color: #c8963e;
+}
+
+.star-input__star:hover {
+    transform: scale(1.08);
+}
+
+.star-input__star input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.star-input__star:has(input:focus-visible) {
+    outline: 2px solid #a47c4d;
+    outline-offset: 1px;
+}
+
+.star-input:disabled .star-input__star {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.star-input__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.star-input__caption {
+    color: #8f7c66;
+    font-size: 13px;
+}

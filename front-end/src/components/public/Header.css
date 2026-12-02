@@ -1,0 +1,575 @@
+@scope (.company-content) {
+/* ========================================
+   1. HEADER BASE
+======================================== */
+
+.site-header {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-container {
+    width: min(var(--container-width), calc(100% - 48px));
+    min-height: var(--header-height);
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+}
+
+/* ========================================
+   2. LEFT - BRAND
+======================================== */
+
+.header-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+}
+
+.header-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.brand-logo {
+    display: block;
+    width: 58px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.brand-name {
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 21px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.header-brand:hover .brand-name {
+    color: var(--color-secondary);
+}
+
+/* ========================================
+   3. CENTER - NAVIGATION
+======================================== */
+
+.header-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.header-nav-link {
+    position: relative;
+    padding: 8px 0;
+
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    transition: var(--transition);
+}
+
+.header-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--color-secondary);
+    transition: width .25s ease;
+}
+
+.header-nav-link:hover,
+.header-nav-link.active {
+    color: var(--color-secondary);
+}
+
+.header-nav-link:hover::after,
+.header-nav-link.active::after {
+    width: 100%;
+}
+
+/* ========================================
+   4. RIGHT - SEARCH & ACTIONS
+======================================== */
+
+.header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* Search */
+
+/* Language selector */
+.header-language {
+    appearance: none;
+    flex-shrink: 0;
+    height: 38px;
+    min-width: 70px;
+    padding: 0 29px 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23183b31' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    color: var(--color-primary);
+    font-family: var(--font-primary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .2s ease, background-color .2s ease;
+}
+
+.header-language:hover {
+    border-color: var(--color-secondary);
+    background-color: var(--color-surface-secondary);
+}
+
+.header-language:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* Cart - Icon only */
+
+.header-cart {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 38px;
+
+    color: var(--color-text);
+    transition: var(--transition);
+}
+
+.header-cart svg {
+    width: 23px;
+    height: 23px;
+}
+
+.header-cart:hover {
+    color: var(--color-secondary);
+}
+
+/* Cart badge */
+
+.cart-badge {
+    position: absolute;
+    top: -2px;
+    right: -7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+
+    border-radius: var(--radius-full);
+    background: #ed6a24;
+    color: #fff;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Login */
+
+.header-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    padding: 10px 17px;
+
+    color: #fff;
+    background: var(--color-primary);
+    border: 1px solid var(--color-primary);
+
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition: var(--transition);
+}
+
+.header-login:hover {
+    color: var(--color-primary);
+    background: transparent;
+}
+
+/* ========================================
+   5. ACCOUNT
+======================================== */
+
+.account-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Avatar button */
+
+.account-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.account-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: #e9e2d5;
+    color: var(--color-primary);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: var(--transition);
+}
+
+.account-trigger:hover .account-avatar,
+.account-trigger.active .account-avatar {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.account-avatar.large {
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+}
+
+/* ========================================
+   6. ACCOUNT DROPDOWN
+======================================== */
+
+.account-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 270px;
+    padding: 8px;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-md);
+
+    animation: dropdown-show .18s ease;
+}
+
+@keyframes dropdown-show {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* User information */
+
+.dropdown-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 10px;
+}
+
+.dropdown-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.dropdown-user-info strong {
+    overflow: hidden;
+
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 600;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dropdown-user-info span {
+    color: var(--color-text-secondary);
+    font-size: 11px;
+}
+
+/* Divider */
+
+.dropdown-divider {
+    height: 1px;
+    margin: 5px 0;
+    background: var(--color-border);
+}
+
+/* Account options */
+
+.dropdown-links {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 11px 10px;
+
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.dropdown-item:hover {
+    color: var(--color-primary);
+    background: var(--color-surface-secondary);
+}
+
+.dropdown-icon {
+    width: 18px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* Logout */
+
+.logout-divider {
+    margin-top: 8px;
+}
+
+.dropdown-logout {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 11px 10px;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    background: transparent;
+    color: var(--color-danger);
+
+    font-family: var(--font-primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.dropdown-logout:hover {
+    background: #fff1ef;
+}
+
+/* ========================================
+   7. MOBILE MENU BUTTON
+======================================== */
+
+.header-menu-toggle {
+    display: none;
+
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+
+    cursor: pointer;
+}
+
+.header-menu-toggle span {
+    display: block;
+    height: 2px;
+    margin: 5px 0;
+
+    background: var(--color-primary);
+    transition: var(--transition);
+}
+
+/* ========================================
+   8. RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 1150px) {
+    .header-container {
+        gap: 15px;
+    }
+
+    .header-center {
+        gap: 15px;
+    }
+
+    .header-right {
+        gap: 12px;
+    }
+
+    .brand-logo {
+        width: 48px;
+        height: 46px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .header-nav-link {
+        font-size: 12px;
+    }
+
+}
+
+/* ========================================
+   9. RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 900px) {
+    .header-container {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        min-height: 68px;
+    }
+
+    .header-menu-toggle {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    /* Hide navigation and actions by default */
+
+    .header-center,
+    .header-right {
+        display: none;
+        grid-column: 1 / -1;
+    }
+
+    /* Show navigation when menu opens */
+
+    .header-center.show {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        padding-top: 12px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .header-nav-link {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--color-border);
+        font-size: 13px;
+    }
+
+    .header-nav-link::after {
+        display: none;
+    }
+
+    /* Show actions when menu opens */
+
+    .header-right.show {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 18px;
+
+        padding: 15px 0 18px;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .account-dropdown {
+        left: 0;
+        right: auto;
+    }
+}
+
+/* ========================================
+   10. RESPONSIVE - SMALL MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+    .header-container {
+        width: calc(100% - 32px);
+    }
+
+    .brand-logo {
+        width: 43px;
+        height: 42px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .account-dropdown {
+        width: min(270px, calc(100vw - 40px));
+    }
+}
+}

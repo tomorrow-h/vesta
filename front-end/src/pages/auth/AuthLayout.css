@@ -1,0 +1,236 @@
+@media (min-width: 769px) {
+    html:has(.vesta-auth) {
+        scrollbar-gutter: stable both-edges;
+    }
+}
+
+@scope (.company-content) {
+.vesta-auth {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(32px, calc((100svh - 820px) / 2), 96px) 32px;
+    background: #f3f1ed;
+    font-family: var(--font-primary, "Be Vietnam Pro", sans-serif);
+    color: #29332e;
+}
+
+.vesta-auth-shell {
+    width: 100%;
+    max-width: 1180px;
+    min-height: 760px;
+    display: grid;
+    grid-template-columns: 1fr 0.92fr;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(24, 59, 49, 0.07);
+    border-radius: 8px;
+    box-shadow: 0 24px 80px rgba(31, 43, 35, 0.09);
+}
+
+/* =========================================
+   BRAND PANEL
+========================================= */
+
+.vesta-auth-brand {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 48px 52px 32px;
+    overflow: hidden;
+    color: #fff;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 43, 35, 0.97),
+            rgba(24, 59, 49, 0.96) 55%,
+            rgba(47, 79, 64, 0.95)
+        );
+}
+
+.vesta-brand-top,
+.vesta-brand-bottom,
+.vesta-brand-logo {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+}
+
+.vesta-brand-top,
+.vesta-brand-bottom {
+    justify-content: space-between;
+}
+
+.vesta-brand-caption {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+}
+
+.vesta-brand-content {
+    position: relative;
+    z-index: 2;
+    max-width: 470px;
+    margin: 48px 0;
+}
+
+.vesta-brand-overline,
+.vesta-eyebrow {
+    display: inline-block;
+    color: #c8ad7c;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+}
+
+.vesta-brand-content .vesta-brand-title {
+    margin-top: 24px;
+    color: #fff;
+    font-family: var(--font-primary);
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.035em;
+}
+
+.vesta-brand-content .vesta-brand-title em {
+    color: #d8c39d;
+    font-weight: 400;
+}
+
+.vesta-brand-content .vesta-brand-description {
+    max-width: 390px;
+    margin-top: 24px;
+    color: rgba(255, 255, 255, 0.69);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.vesta-brand-link {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 34px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(216, 195, 157, 0.65);
+    color: #e0c99d;
+    font-size: 12px;
+    font-weight: 500;
+    transition: var(--transition, all 0.25s ease);
+}
+
+.vesta-brand-link:hover {
+    gap: 20px;
+    color: #fff;
+}
+
+.vesta-brand-bottom {
+    margin-top: auto;
+    gap: 16px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 9px;
+    letter-spacing: 0.13em;
+}
+
+.vesta-brand-decoration {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    border: 1px solid rgba(220, 198, 158, 0.12);
+    border-radius: 50%;
+}
+
+.decoration-one {
+    width: 520px;
+    height: 520px;
+    right: -290px;
+    top: 18%;
+}
+
+.decoration-two {
+    width: 380px;
+    height: 380px;
+    right: -220px;
+    top: 28%;
+    border-color: rgba(220, 198, 158, 0.09);
+}
+
+.vesta-brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.vesta-logo-image {
+    width: 66px;
+    height: 66px;
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f1ed;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.vesta-logo-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.vesta-logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.vesta-logo-text strong {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.vesta-logo-text small {
+    color: #c7b18c;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+}
+
+
+.vesta-auth-mobile-brand {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .vesta-auth { padding: 20px; }
+    .vesta-auth-shell { grid-template-columns: 0.85fr 1fr; min-height: 660px; }
+    .vesta-auth-brand { padding: 36px 30px 26px; }
+    .vesta-brand-bottom { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 768px) {
+    .vesta-auth { padding: 0; align-items: flex-start; background: #fff; }
+    .vesta-auth-shell {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .vesta-auth-brand { display: none; }
+    .vesta-auth-mobile-brand { display: block; margin-bottom: 36px; }
+    .vesta-auth-mobile-brand .vesta-brand-logo { color: #183b31; }
+    .vesta-auth-mobile-brand .vesta-logo-image { width: 50px; height: 50px; }
+    .vesta-auth-mobile-brand .vesta-logo-text small { color: #775d36; }
+}
+}

@@ -1,0 +1,211 @@
+.site-page {
+    color: #29332e;
+    background: #f8f7f4;
+    min-height: 55vh;
+}
+
+.site-container {
+    width: min(1140px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+.site-eyebrow {
+    display: block;
+    color: #9f7949;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.site-page-heading {
+    padding: 64px 0 40px;
+    text-align: center;
+}
+
+.site-page-heading__title {
+    margin-top: 12px;
+    font-size: clamp(30px, 4.5vw, 46px);
+    font-weight: 700;
+}
+
+.site-page-heading__description {
+    margin: 12px auto 0;
+    max-width: 620px;
+    color: #66736d;
+}
+
+.site-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 12px 19px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.site-btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+.site-btn:focus-visible, .site-text-link:focus-visible {
+    outline: 2px solid #b9955e;
+    outline-offset: 3px;
+}
+.site-btn--primary {
+    background: #183b31;
+    color: white;
+}
+.site-btn--primary:hover:not(:disabled) {
+    background: #285344;
+    color: white;
+}
+.site-btn--outline {
+    background: #fff;
+    border-color: #c8cfc9;
+    color: #244639;
+}
+.site-btn--outline:hover:not(:disabled) {
+    background: #edf3ef;
+}
+.site-btn--quiet {
+    background: transparent;
+    color: #244639;
+}
+.site-btn--quiet:hover:not(:disabled) {
+    background: #eef1ed;
+}
+.site-btn--danger {
+    background: #fff4f2;
+    border-color: #ebccc7;
+    color: #a3332b;
+}
+.site-btn--danger:hover:not(:disabled) {
+    background: #fbe6e2;
+}
+.site-btn--small {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.site-text-link {
+    display: inline-block;
+    color: #183b31;
+    font-weight: 700;
+}
+.site-text-link:hover {
+    text-decoration: underline;
+}
+
+.site-form {
+    display: grid;
+    gap: 16px;
+}
+.site-field {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+.site-field__label {
+    font-size: 13px;
+    color: #334b3e;
+    font-weight: 600;
+}
+.site-field__control, .site-control {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #d7ded7;
+    border-radius: 5px;
+    background: white;
+    color: #243d33;
+}
+.site-field__control--multiline {
+    resize: vertical;
+}
+.site-field__control:focus, .site-control:focus {
+    outline: 2px solid #a6c4b2;
+    outline-offset: 1px;
+}
+.site-field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.site-help {
+    font-size: 12px;
+    color: #7b8580;
+}
+.site-feedback {
+    padding: 10px 13px;
+    border: 1px solid #bad5c4;
+    border-radius: 5px;
+    color: #245d40;
+    background: #edf6ef;
+}
+.site-error {
+    padding: 10px 13px;
+    border: 1px solid #e0beba;
+    border-radius: 5px;
+    color: #9b382f;
+    background: #fff0ee;
+}
+.site-empty {
+    padding: 24px;
+    border: 1px dashed #d1d8d0;
+    border-radius: 6px;
+    color: #6e786f;
+    text-align: center;
+}
+.site-section {
+    padding: 58px 0;
+}
+.site-section--white {
+    background: #fff;
+}
+.site-section-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: end;
+    margin-bottom: 25px;
+}
+.site-section-heading__title {
+    margin-top: 10px;
+    font-size: clamp(23px, 3.2vw, 31px);
+}
+.site-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+@media (max-width: 900px) {
+    .site-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .site-container {
+        width: calc(100% - 28px);
+    }
+    .site-page-heading {
+        padding: 44px 0 26px;
+    }
+    .site-field-grid, .site-card-grid {
+        grid-template-columns: 1fr;
+    }
+    .site-section {
+        padding: 42px 0;
+    }
+    .site-section-heading {
+        flex-direction: column;
+        align-items: start;
+    }
+}

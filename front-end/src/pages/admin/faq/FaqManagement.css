@@ -1,0 +1,134 @@
+@scope (.admin-business) {
+  .admin-toolbar--faqs {
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(160px, 0.45fr)) auto;
+  }
+
+  .faq-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .faq-table-wrapper table {
+    width: 100%;
+    min-width: 860px;
+    table-layout: fixed;
+  }
+
+  .faq-table-wrapper th {
+    padding: 12px 20px;
+    text-align: start;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--admin-text-muted);
+    background: color-mix(in srgb, var(--admin-surface-muted) 45%, var(--admin-surface));
+  }
+
+  .faq-table-wrapper td {
+    padding: 14px 20px;
+    vertical-align: middle;
+  }
+
+  .faq-table-wrapper th:nth-child(1) { width: 42%; }
+  .faq-table-wrapper th:nth-child(2) { width: 18%; }
+  .faq-table-wrapper th:nth-child(3) { width: 9%; }
+  .faq-table-wrapper th:nth-child(4) { width: 13%; }
+  .faq-table-wrapper th:nth-child(5) { width: 18%; }
+
+  .faq-mgmt-answer {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--admin-text-muted);
+  }
+
+  .faq-mgmt-cat {
+    font-size: 12px;
+    color: var(--admin-text-muted);
+  }
+
+  .faq-mgmt-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    background: var(--admin-surface-muted);
+    color: var(--admin-text-muted);
+  }
+
+  .faq-mgmt-status--active {
+    color: var(--admin-success);
+    background: color-mix(in srgb, var(--admin-success) 10%, transparent);
+  }
+
+  .faq-mgmt-empty {
+    min-height: 180px;
+    display: grid;
+    place-items: center;
+    color: var(--admin-text-muted);
+  }
+
+  .faq-mgmt-notice,
+  .faq-mgmt-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .faq-mgmt-notice {
+    margin-bottom: 16px;
+    color: var(--admin-success);
+    background: color-mix(in srgb, var(--admin-success) 10%, var(--admin-surface));
+  }
+
+  .faq-mgmt-error {
+    margin: 14px 20px;
+    color: var(--admin-danger);
+    background: color-mix(in srgb, var(--admin-danger) 10%, var(--admin-surface));
+  }
+
+  .faq-mgmt-dialog {
+    background: var(--admin-surface);
+    color: var(--admin-text);
+    border-color: var(--admin-border);
+  }
+
+  .faq-mgmt-form {
+    display: grid;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .faq-mgmt-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .faq-mgmt-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  @container (max-width: 960px) {
+    .admin-toolbar--faqs {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    }
+
+    .admin-toolbar--faqs > .admin-search-field {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .admin-toolbar--faqs,
+    .faq-mgmt-form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+}

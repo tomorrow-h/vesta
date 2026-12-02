@@ -1,0 +1,3286 @@
+openapi: 3.0.0
+info:
+  title: 'Company Website API'
+  description: 'API documentation for Company Website'
+  version: 1.0.0
+servers:
+  -
+    url: 'http://localhost:8000'
+    description: 'Local development server'
+  -
+    url: 'http://localhost'
+    description: 'Local development server'
+paths:
+  /api/auth/register:
+    post:
+      tags:
+        - Authentication
+      summary: 'Đăng ký tài khoản'
+      description: 'Tạo tài khoản người dùng mới.'
+      operationId: 31cfdf7ad0b73495ed2b7bb54e9d8a54
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - fullName
+                - email
+                - password
+              properties:
+                fullName:
+                  type: string
+                  example: 'Nguyễn Văn An'
+                email:
+                  type: string
+                  format: email
+                  example: an@gmail.com
+                password:
+                  type: string
+                  format: password
+                  example: '12345678'
+                  minLength: 8
+                phone:
+                  type: string
+                  example: '0901234567'
+                  nullable: true
+              type: object
+      responses:
+        '201':
+          description: 'Đăng ký tài khoản thành công'
+        '400':
+          description: 'JSON không hợp lệ'
+        '409':
+          description: 'Email đã tồn tại'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+  /api/auth/login:
+    post:
+      tags:
+        - Authentication
+      summary: 'Đăng nhập'
+      description: 'Đăng nhập bằng email và mật khẩu.'
+      operationId: d7cbb3ac96888b0e21dcf8ee1845fe40
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: an@gmail.com
+                password:
+                  type: string
+                  format: password
+                  example: '12345678'
+              type: object
+      responses:
+        '200':
+          description: 'Đăng nhập thành công'
+        '400':
+          description: 'JSON không hợp lệ'
+        '401':
+          description: 'Email hoặc mật khẩu không chính xác'
+        '403':
+          description: 'Tài khoản không được phép đăng nhập'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+  /api/auth/me:
+    get:
+      tags:
+        - Authentication
+      summary: 'Lấy thông tin người dùng hiện tại'
+      description: 'Lấy thông tin tài khoản đang đăng nhập.'
+      operationId: 01da7495e0234cedd5dd80663a0b1317
+      responses:
+        '200':
+          description: 'Lấy thông tin người dùng thành công'
+        '401':
+          description: 'Chưa đăng nhập hoặc token không hợp lệ'
+      security:
+        -
+          bearerAuth: []
+  /api/auth/logout:
+    post:
+      tags:
+        - Authentication
+      summary: 'Đăng xuất'
+      description: 'Đăng xuất tài khoản hiện tại.'
+      operationId: 7bdaf2cc85f771edf0ea8b95bb8dbac1
+      responses:
+        '200':
+          description: 'Đăng xuất thành công'
+        '401':
+          description: 'Chưa đăng nhập hoặc token không hợp lệ'
+      security:
+        -
+          bearerAuth: []
+  /api/cart:
+    get:
+      tags:
+        - Cart
+      summary: 'Lấy giỏ hàng hiện tại'
+      description: 'Lấy danh sách sản phẩm trong giỏ hàng của người dùng đang đăng nhập, kèm thông tin sản phẩm và tổng tiền.'
+      operationId: d761108a680a4227e792e085525eaf28
+      responses:
+        '200':
+          description: 'Lấy giỏ hàng thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Lấy giỏ hàng thành công.' }
+                  data: { properties: { id: { type: integer, example: 1 }, userId: { type: integer, example: 5 }, items: { type: array, items: { properties: { id: { type: integer, example: 10 }, productId: { type: integer, example: 14 }, productName: { type: string, example: 'Ghế sofa phòng khách' }, slug: { type: string, example: ghe-sofa-phong-khach }, price: { type: number, format: float, example: 5500000 }, quantity: { type: integer, example: 2 }, stockQuantity: { type: integer, example: 20 }, thumbnailImage: { type: string, example: 'https://res.cloudinary.com/demo/sofa.jpg' } }, type: object } }, totalItems: { type: integer, example: 2 }, totalQuantity: { type: integer, example: 3 }, totalAmount: { type: number, format: float, example: 11000000 } }, type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập hoặc token không hợp lệ'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - Cart
+      summary: 'Xóa toàn bộ giỏ hàng'
+      description: 'Xóa tất cả sản phẩm trong giỏ hàng của người dùng đang đăng nhập.'
+      operationId: a5de2e057ece540c80b23d46d1e9a061
+      responses:
+        '200':
+          description: 'Xóa giỏ hàng thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Xóa giỏ hàng thành công.' }
+                  data: { type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          bearerAuth: []
+  /api/cart/items:
+    post:
+      tags:
+        - Cart
+      summary: 'Thêm sản phẩm vào giỏ hàng'
+      description: 'Thêm sản phẩm vào giỏ hàng. Nếu sản phẩm đã tồn tại, số lượng sẽ được cộng thêm.'
+      operationId: f9be432eb15524680b3dfcf2e5beb5c5
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - productId
+              properties:
+                productId:
+                  type: integer
+                  example: 14
+                quantity:
+                  type: integer
+                  example: 2
+                  minimum: 1
+              type: object
+      responses:
+        '201':
+          description: 'Thêm sản phẩm thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Thêm sản phẩm vào giỏ hàng thành công.' }
+                  data: { type: object }
+                type: object
+        '400':
+          description: 'Dữ liệu JSON không hợp lệ'
+        '401':
+          description: 'Chưa đăng nhập'
+        '404':
+          description: 'Không tìm thấy sản phẩm'
+        '409':
+          description: 'Số lượng vượt quá tồn kho'
+        '422':
+          description: 'Dữ liệu đầu vào không hợp lệ'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          bearerAuth: []
+  '/api/cart/items/{id}':
+    put:
+      tags:
+        - Cart
+      summary: 'Cập nhật số lượng sản phẩm trong giỏ hàng'
+      description: 'Thay đổi số lượng của một sản phẩm trong giỏ hàng của người dùng đang đăng nhập.'
+      operationId: b9da72c18337657d66fec722fad96f54
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID của cart item'
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 10
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - quantity
+              properties:
+                quantity:
+                  type: integer
+                  example: 3
+                  minimum: 1
+              type: object
+      responses:
+        '200':
+          description: 'Cập nhật giỏ hàng thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Cập nhật giỏ hàng thành công.' }
+                  data: { type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '404':
+          description: 'Không tìm thấy sản phẩm trong giỏ hàng'
+        '409':
+          description: 'Số lượng vượt quá tồn kho'
+        '422':
+          description: 'Số lượng không hợp lệ'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - Cart
+      summary: 'Xóa sản phẩm khỏi giỏ hàng'
+      description: 'Xóa một sản phẩm khỏi giỏ hàng của người dùng đang đăng nhập.'
+      operationId: 4672b198cfabe3df03a9bf18f0345576
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID của cart item'
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 10
+      responses:
+        '200':
+          description: 'Xóa sản phẩm thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Xóa sản phẩm khỏi giỏ hàng thành công.' }
+                  data: { type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '404':
+          description: 'Không tìm thấy sản phẩm trong giỏ hàng'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          bearerAuth: []
+  /api/admin/carts:
+    get:
+      tags:
+        - Cart
+      summary: 'Admin - Lấy danh sách giỏ hàng'
+      description: 'Lấy danh sách giỏ hàng của khách hàng, hỗ trợ tìm kiếm, lọc và phân trang.'
+      operationId: 4e8eb8f5f39d4127f8ca9f9aacfc3756
+      parameters:
+        -
+          name: search
+          in: query
+          description: 'Tìm theo tên, email hoặc username khách hàng'
+          required: false
+          schema:
+            type: string
+          example: nguyen
+        -
+          name: status
+          in: query
+          description: 'Trạng thái giỏ hàng'
+          required: false
+          schema:
+            type: string
+            enum:
+              - active
+              - empty
+          example: active
+        -
+          name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+        -
+          name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            maximum: 100
+            minimum: 1
+          example: 10
+      responses:
+        '200':
+          description: 'Lấy danh sách giỏ hàng thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Lấy danh sách giỏ hàng thành công.' }
+                  data: { properties: { items: { type: array, items: { properties: { id: { type: integer, example: 1 }, userId: { type: integer, example: 5 }, customerName: { type: string, example: 'Nguyễn Văn A' }, customerEmail: { type: string, example: a@gmail.com }, username: { type: string, example: nguyenvana }, totalItems: { type: integer, example: 3 }, totalQuantity: { type: integer, example: 5 }, totalAmount: { type: number, format: float, example: 15000000 }, status: { type: string, example: active, enum: [active, empty] }, createdAt: { type: string, format: date-time }, updatedAt: { type: string, format: date-time } }, type: object } }, pagination: { properties: { current_page: { type: integer, example: 1 }, per_page: { type: integer, example: 10 }, total: { type: integer, example: 25 }, last_page: { type: integer, example: 3 } }, type: object } }, type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '422':
+          description: 'Bộ lọc không hợp lệ'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/carts/{id}':
+    get:
+      tags:
+        - Cart
+      summary: 'Admin - Xem chi tiết giỏ hàng'
+      description: 'Lấy thông tin khách hàng và danh sách sản phẩm trong giỏ hàng.'
+      operationId: 89531f347f62fd5009955da5224503ea
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      responses:
+        '200':
+          description: 'Lấy chi tiết giỏ hàng thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Lấy chi tiết giỏ hàng thành công.' }
+                  data: { properties: { id: { type: integer, example: 1 }, userId: { type: integer, example: 5 }, customerName: { type: string, example: 'Nguyễn Văn A' }, customerEmail: { type: string, example: a@gmail.com }, username: { type: string, example: nguyenvana }, items: { type: array, items: { properties: { id: { type: integer, example: 10 }, productId: { type: integer, example: 14 }, productName: { type: string, example: 'Ghế sofa' }, productSlug: { type: string, example: ghe-sofa }, price: { type: number, format: float, example: 5000000 }, quantity: { type: integer, example: 2 }, stockQuantity: { type: integer, example: 20 }, thumbnailImage: { type: string, example: 'https://example.com/sofa.jpg' }, subtotal: { type: number, format: float, example: 10000000 } }, type: object } }, totalItems: { type: integer, example: 1 }, totalQuantity: { type: integer, example: 2 }, totalAmount: { type: number, format: float, example: 10000000 }, createdAt: { type: string, format: date-time }, updatedAt: { type: string, format: date-time } }, type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy giỏ hàng'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          sessionCookie: []
+    delete:
+      tags:
+        - Cart
+      summary: 'Admin - Xóa giỏ hàng'
+      description: 'Xóa giỏ hàng và toàn bộ sản phẩm bên trong giỏ hàng đó.'
+      operationId: d46c0b22244068dfdb92a496f284a12a
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      responses:
+        '200':
+          description: 'Xóa giỏ hàng thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Xóa giỏ hàng thành công.' }
+                  data: { type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy giỏ hàng'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          sessionCookie: []
+  '/api/categories/{categoryId}/attributes':
+    get:
+      tags:
+        - 'Category Attributes'
+      summary: 'Lấy cấu hình thông số của danh mục'
+      operationId: dbe8e24737f90fc8da4dc9c672ba4c58
+      parameters:
+        -
+          name: categoryId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 'Lấy thông số danh mục thành công'
+        '404':
+          description: 'Không tìm thấy danh mục'
+        '500':
+          description: 'Lỗi máy chủ'
+  '/api/admin/categories/{categoryId}/attributes':
+    get:
+      tags:
+        - 'Category Attributes'
+      summary: 'Lấy danh sách thông số của danh mục (Admin)'
+      operationId: 807d9014c0a32e7707841167a2dbf815
+      parameters:
+        -
+          name: categoryId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 'Thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy danh mục'
+      security:
+        -
+          bearerAuth: []
+    post:
+      tags:
+        - 'Category Attributes'
+      summary: 'Thêm thông số cho danh mục'
+      operationId: 7df0368a1fa2cc12063ed0edf5e76a49
+      parameters:
+        -
+          name: categoryId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+                - code
+              properties:
+                name:
+                  type: string
+                  example: 'Chiều rộng'
+                code:
+                  type: string
+                  example: width
+                data_type:
+                  type: string
+                  example: number
+                  enum: [text, number, select, boolean]
+                unit:
+                  type: string
+                  example: cm
+                  nullable: true
+                options:
+                  type: array
+                  items: { type: string }
+                  example: ['Vải bố', 'Da thật']
+                is_required:
+                  type: boolean
+                  example: true
+                sort_order:
+                  type: integer
+                  example: 1
+              type: object
+      responses:
+        '201':
+          description: 'Tạo thông số thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy danh mục'
+        '409':
+          description: 'Mã thông số đã tồn tại'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+      security:
+        -
+          bearerAuth: []
+  '/api/admin/category-attributes/{id}':
+    get:
+      tags:
+        - 'Category Attributes'
+      summary: 'Lấy chi tiết thông số'
+      operationId: 0ec2a5fc528282330c6aaafb87aed69a
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 'Thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy thông số'
+      security:
+        -
+          bearerAuth: []
+    put:
+      tags:
+        - 'Category Attributes'
+      summary: 'Cập nhật thông số'
+      operationId: 2d9cff411dab4548d678c1487c9980d4
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                code:
+                  type: string
+                data_type:
+                  type: string
+                  enum: [text, number, select, boolean]
+                unit:
+                  type: string
+                  nullable: true
+                options:
+                  type: array
+                  items: { type: string }
+                is_required:
+                  type: boolean
+                sort_order:
+                  type: integer
+              type: object
+      responses:
+        '200':
+          description: 'Cập nhật thông số thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy thông số'
+        '409':
+          description: 'Mã thông số bị trùng hoặc không thể đổi kiểu'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - 'Category Attributes'
+      summary: 'Xóa thông số'
+      operationId: 78acd415e248e447d30ebec52d518fd1
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 'Xóa thông số thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy thông số'
+      security:
+        -
+          bearerAuth: []
+  /api/categories:
+    get:
+      tags:
+        - Categories
+      summary: 'Lấy danh sách danh mục công khai'
+      description: 'Chỉ trả về danh mục active, hỗ trợ tìm kiếm, lọc và phân trang.'
+      operationId: 5dc738c683dd8969ef68289a57085b78
+      parameters:
+        -
+          name: page
+          in: query
+          description: 'Trang hiện tại'
+          required: false
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        -
+          name: limit
+          in: query
+          description: 'Số danh mục mỗi trang (tối đa 100)'
+          required: false
+          schema:
+            type: integer
+            default: 10
+            maximum: 100
+            minimum: 1
+        -
+          name: search
+          in: query
+          description: 'Tìm theo tên hoặc slug'
+          required: false
+          schema:
+            type: string
+        -
+          name: parent_id
+          in: query
+          description: 'Lọc theo ID danh mục cha'
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+        -
+          name: sort_by
+          in: query
+          description: 'Trường sắp xếp'
+          required: false
+          schema:
+            type: string
+            default: sort_order
+            enum:
+              - id
+              - name
+              - sort_order
+              - created_at
+              - updated_at
+        -
+          name: sort_order
+          in: query
+          description: 'Thứ tự sắp xếp'
+          required: false
+          schema:
+            type: string
+            default: asc
+            enum:
+              - asc
+              - desc
+      responses:
+        '200':
+          description: 'Lấy danh sách danh mục thành công'
+        '422':
+          description: 'Tham số truy vấn không hợp lệ'
+        '500':
+          description: 'Lỗi máy chủ'
+  '/api/categories/{id}':
+    get:
+      tags:
+        - Categories
+      summary: 'Lấy chi tiết danh mục'
+      operationId: e660286134a5f34e0884f93d742bc27d
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID danh mục'
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      responses:
+        '200':
+          description: 'Lấy thông tin danh mục thành công'
+        '404':
+          description: 'Không tìm thấy danh mục'
+        '500':
+          description: 'Lỗi máy chủ'
+  /api/admin/categories:
+    get:
+      tags:
+        - Categories
+      summary: 'Lấy danh sách danh mục dành cho quản trị'
+      description: 'Hỗ trợ tìm kiếm, lọc trạng thái, lọc danh mục cha, sắp xếp và phân trang.'
+      operationId: 206c755e25436c06d75c7281aa0bb845
+      parameters:
+        -
+          name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        -
+          name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+            maximum: 100
+            minimum: 1
+        -
+          name: search
+          in: query
+          description: 'Tìm kiếm theo tên hoặc slug'
+          schema:
+            type: string
+        -
+          name: status
+          in: query
+          description: 'Lọc theo trạng thái'
+          schema:
+            type: string
+            enum:
+              - active
+              - inactive
+        -
+          name: parent_id
+          in: query
+          description: 'Lọc theo ID danh mục cha'
+          schema:
+            type: integer
+            minimum: 1
+        -
+          name: sort_by
+          in: query
+          schema:
+            type: string
+            default: sort_order
+            enum:
+              - id
+              - name
+              - sort_order
+              - created_at
+              - updated_at
+        -
+          name: sort_order
+          in: query
+          schema:
+            type: string
+            default: asc
+            enum:
+              - asc
+              - desc
+      responses:
+        '200':
+          description: 'Lấy danh sách danh mục thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền quản trị'
+        '422':
+          description: 'Tham số không hợp lệ'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          bearerAuth: []
+    post:
+      tags:
+        - Categories
+      summary: 'Thêm danh mục mới'
+      description: 'Tạo danh mục mới. Yêu cầu quyền Admin.'
+      operationId: eab90818ed8654003798aa9d8b4d335d
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+                  example: 'Nội thất phòng khách'
+                slug:
+                  type: string
+                  example: noi-that-phong-khach
+                parent_id:
+                  type: integer
+                  example: 1
+                  nullable: true
+                description:
+                  type: string
+                  example: 'Danh mục nội thất phòng khách'
+                  nullable: true
+                sort_order:
+                  type: integer
+                  example: 1
+                status:
+                  type: string
+                  example: active
+                  enum: [active, inactive]
+              type: object
+      responses:
+        '201':
+          description: 'Thêm danh mục thành công'
+        '400':
+          description: 'JSON không hợp lệ'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền quản trị'
+        '409':
+          description: 'Slug danh mục đã tồn tại'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+      security:
+        -
+          bearerAuth: []
+  '/api/admin/categories/{id}':
+    put:
+      tags:
+        - Categories
+      summary: 'Cập nhật danh mục'
+      description: 'Cập nhật một hoặc nhiều trường của danh mục. Những trường không gửi sẽ được giữ nguyên.'
+      operationId: 7c5f74b4548336c5a24cc102acdb20be
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID danh mục cần cập nhật'
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                  example: 'Nội thất phòng ngủ'
+                slug:
+                  type: string
+                  example: noi-that-phong-ngu
+                parent_id:
+                  type: integer
+                  example: 2
+                  nullable: true
+                description:
+                  type: string
+                  example: 'Danh mục nội thất phòng ngủ'
+                  nullable: true
+                sort_order:
+                  type: integer
+                  example: 2
+                status:
+                  type: string
+                  example: active
+                  enum: [active, inactive]
+              type: object
+      responses:
+        '200':
+          description: 'Cập nhật danh mục thành công'
+        '400':
+          description: 'JSON không hợp lệ'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền quản trị'
+        '404':
+          description: 'Không tìm thấy danh mục'
+        '409':
+          description: 'Slug danh mục đã tồn tại'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - Categories
+      summary: 'Xóa danh mục'
+      description: 'Xóa danh mục theo ID. Yêu cầu quyền Admin.'
+      operationId: dab093bb06e8836bc5e0fc7b0b5cb535
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID danh mục cần xóa'
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+      responses:
+        '200':
+          description: 'Xóa danh mục thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền quản trị'
+        '404':
+          description: 'Không tìm thấy danh mục'
+        '409':
+          description: 'Không thể xóa danh mục do có dữ liệu liên quan'
+      security:
+        -
+          bearerAuth: []
+  '/api/news/{newsId}/comments':
+    get:
+      tags:
+        - Comments
+      summary: 'Bình luận đã duyệt của bài viết'
+      description: 'Send back the approved comments of a published news post.'
+      operationId: fff18ccfb1036f04525613a550014342
+      parameters:
+        -
+          name: newsId
+          in: path
+          description: 'Id of the news post'
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { items: { type: array, items: { $ref: '#/components/schemas/Comment' } } }, type: object }
+                type: object
+        '404':
+          description: 'Không tìm thấy bài viết'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    post:
+      tags:
+        - Comments
+      summary: 'Gửi bình luận cho bài viết'
+      description: 'Cần đăng nhập. Bình luận mới ở trạng thái chờ duyệt.'
+      operationId: b78fc0cdee98c067196b5029d41f0f91
+      parameters:
+        -
+          name: newsId
+          in: path
+          description: "The news' id to post comment on"
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - content
+              properties:
+                content:
+                  type: string
+                  example: 'Bài viết rất hữu ích, cảm ơn VESTA!'
+                  maxLength: 3000
+              type: object
+      responses:
+        '201':
+          description: 'Đã gửi, chờ duyệt'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '401':
+          description: 'Chưa đăng nhập'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: 'Không tìm thấy bài viết'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '422':
+          description: 'Nội dung không hợp lệ'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      security:
+        -
+          sessionCookie: []
+  /api/admin/comments:
+    get:
+      tags:
+        - Comments
+      summary: 'Tất cả bình luận tin tức (admin)'
+      operationId: 36cba4ede749102b85ee7cc9aa7bc07b
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { items: { type: array, items: { $ref: '#/components/schemas/Comment' } } }, type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/comments/{id}/status':
+    patch:
+      tags:
+        - Comments
+      summary: 'Duyệt / ẩn / từ chối bình luận'
+      operationId: 1d3d10f1191dd214fd329f04020ab36c
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerationStatusInput'
+      responses:
+        '200':
+          description: 'Đã cập nhật'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '404':
+          description: 'Không tìm thấy bình luận'
+        '422':
+          description: 'Trạng thái không hợp lệ'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/comments/{id}':
+    delete:
+      tags:
+        - Comments
+      summary: 'Xóa bình luận'
+      operationId: d0b3532f5fed95660315dad1409d2531
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'Đã xóa'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '404':
+          description: 'Không tìm thấy bình luận'
+      security:
+        -
+          sessionCookie: []
+  /api/contact:
+    post:
+      tags:
+        - Contact
+      summary: 'Khách gửi liên hệ'
+      operationId: d9b5576f7015ff71b00409d74c169f70
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - full_name
+                - email
+                - subject
+                - message
+              properties:
+                full_name:
+                  type: string
+                  example: 'Nguyễn Văn A'
+                email:
+                  type: string
+                  example: a@gmail.com
+                phone:
+                  type: string
+                  example: '0901234567'
+                subject:
+                  type: string
+                  example: 'Tư vấn sofa'
+                message:
+                  type: string
+                  example: 'Tôi muốn hỏi giá sofa góc chữ L.'
+              type: object
+      responses:
+        '201':
+          description: 'Gửi thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/admin/contacts:
+    get:
+      tags:
+        - Contact
+      summary: 'Danh sách liên hệ (admin)'
+      description: 'Có phân trang, lọc trạng thái, tìm theo tên / email / chủ đề; kèm số lượng theo từng trạng thái.'
+      operationId: ba948080c8b3103a136e3adce8e4d38a
+      parameters:
+        -
+          name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        -
+          name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+        -
+          name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - unread
+              - read
+              - replied
+              - archived
+        -
+          name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { items: { type: array, items: { $ref: '#/components/schemas/ContactMessage' } }, pagination: { $ref: '#/components/schemas/Pagination' }, counts: { type: object, example: { unread: 2, read: 3, replied: 1, archived: 0 } } }, type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/contacts/{id}':
+    get:
+      tags:
+        - Contact
+      summary: 'Chi tiết liên hệ'
+      description: 'Liên hệ chưa đọc sẽ tự chuyển sang đã đọc.'
+      operationId: df6aa35e35b2e6a1a8c03ac3cc451922
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { $ref: '#/components/schemas/ContactMessage' }
+                type: object
+        '404':
+          description: 'Không tìm thấy'
+      security:
+        -
+          sessionCookie: []
+    delete:
+      tags:
+        - Contact
+      summary: 'Xóa liên hệ'
+      operationId: 7353f7e8701dfd5c8422f53462ce7236
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'Đã xóa'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '404':
+          description: 'Không tìm thấy'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/contacts/{id}/status':
+    patch:
+      tags:
+        - Contact
+      summary: 'Đổi trạng thái liên hệ'
+      operationId: 736d324fdd32b939f1de45d64c414bea
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                status:
+                  type: string
+                  example: read
+                  enum: [unread, read, replied, archived]
+              type: object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '404':
+          description: 'Không tìm thấy'
+        '422':
+          description: 'Trạng thái không hợp lệ'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/contacts/{id}/reply':
+    post:
+      tags:
+        - Contact
+      summary: 'Phản hồi liên hệ'
+      operationId: 3e7a9b7339cf2ea7e1f79ffccd14cb3c
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                admin_reply:
+                  type: string
+                  example: 'Chào anh/chị, VESTA sẽ liên hệ tư vấn trong hôm nay.'
+                  maxLength: 5000
+              type: object
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '404':
+          description: 'Không tìm thấy'
+        '422':
+          description: 'Nội dung phản hồi không hợp lệ'
+      security:
+        -
+          sessionCookie: []
+  /api/admin/uploads/image:
+    post:
+      tags:
+        - Media
+      summary: 'Upload an image for news or homepage content'
+      description: 'Upload a news cover or homepage banner to Cloudinary.'
+      operationId: b5bd5d9c88dbf3a4a0124fb8a999011a
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              required:
+                - image
+                - kind
+              properties:
+                image:
+                  type: string
+                  format: binary
+                kind:
+                  type: string
+                  enum: [news, homepage]
+              type: object
+      responses:
+        '201':
+          description: 'Image uploaded successfully'
+        '401':
+          description: 'Authentication required'
+        '403':
+          description: 'Administrator access required'
+        '422':
+          description: 'Invalid image or target'
+      security:
+        -
+          bearerAuth: []
+  /api/news-categories:
+    get:
+      tags:
+        - 'News Categories'
+      summary: 'Danh mục tin tức đang hiển thị'
+      operationId: 0d913634adcb6202475571c43ca80758
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { items: { type: array, items: { $ref: '#/components/schemas/NewsCategory' } } }, type: object }
+                type: object
+  /api/admin/news-categories:
+    get:
+      tags:
+        - 'News Categories'
+      summary: 'Tất cả danh mục tin tức (admin)'
+      description: 'Retrieve every news category for administration.'
+      operationId: a4a8ce40ec475312ef0d62306ca87b99
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { items: { type: array, items: { $ref: '#/components/schemas/NewsCategory' } } }, type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền'
+      security:
+        -
+          sessionCookie: []
+    post:
+      tags:
+        - 'News Categories'
+      summary: 'Tạo danh mục tin tức'
+      operationId: 703968f17930c6207047e1cce5633636
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewsCategoryInput'
+      responses:
+        '201':
+          description: 'Đã tạo'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '409':
+          description: 'Slug đã được sử dụng'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/news-categories/{id}':
+    put:
+      tags:
+        - 'News Categories'
+      summary: 'Cập nhật danh mục tin tức'
+      description: 'Update a news category by ID.'
+      operationId: e03e46155627d002b7e7677765625c6b
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'The news category ID.'
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewsCategoryInput'
+      responses:
+        '200':
+          description: 'Đã cập nhật'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '404':
+          description: 'Danh mục không tồn tại'
+        '409':
+          description: 'Slug đã được sử dụng'
+      security:
+        -
+          sessionCookie: []
+    delete:
+      tags:
+        - 'News Categories'
+      summary: 'Xóa danh mục tin tức'
+      description: 'Bài viết thuộc danh mục sẽ không còn danh mục (category_id = NULL).'
+      operationId: f666c9a5e8d2a3489ee0c913b46cfbc9
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'Đã cập nhật'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '404':
+          description: 'Danh mục không tồn tại'
+      security:
+        -
+          sessionCookie: []
+  /api/news:
+    get:
+      tags:
+        - News
+      summary: 'Danh sách bài viết đã xuất bản'
+      description: 'Chỉ trả về bài viết published có publishedAt không ở tương lai, mới nhất trước.'
+      operationId: 81ce5607923da11d2a5494ab3b51dc87
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { items: { type: array, items: { $ref: '#/components/schemas/News' } } }, type: object }
+                type: object
+  '/api/news/{slug}':
+    get:
+      tags:
+        - News
+      summary: 'Chi tiết bài viết theo slug'
+      operationId: 0c8728f688aedccadf1781c350b6f6c0
+      parameters:
+        -
+          name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^[a-z0-9-]+$'
+          example: 5-cach-chon-sofa-cho-phong-khach-nho
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { item: { $ref: '#/components/schemas/News' } }, type: object }
+                type: object
+        '404':
+          description: 'Không tìm thấy bài viết'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  /api/admin/news:
+    get:
+      tags:
+        - News
+      summary: 'Tất cả bài viết (admin)'
+      description: 'Bao gồm bản nháp và bài lưu trữ.'
+      operationId: c084eea72d8c21a7898584dfb861d700
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { items: { type: array, items: { $ref: '#/components/schemas/News' } } }, type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền'
+      security:
+        -
+          sessionCookie: []
+    post:
+      tags:
+        - News
+      summary: 'Tạo bài viết'
+      operationId: 49737ff0234f646539021ac5c61195fe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewsInput'
+      responses:
+        '201':
+          description: 'Đã tạo'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '409':
+          description: 'Slug đã được sử dụng'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/news/{id}':
+    get:
+      tags:
+        - News
+      summary: 'Chi tiết bài viết theo ID (admin)'
+      description: 'Retrieve a news article for administration.'
+      operationId: dcd926aec6bc8aba51054273052d0c09
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'The news article ID.'
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { item: { $ref: '#/components/schemas/News' } }, type: object }
+                type: object
+        '404':
+          description: 'Không tìm thấy bài viết'
+      security:
+        -
+          sessionCookie: []
+    put:
+      tags:
+        - News
+      summary: 'Cập nhật bài viết / SEO'
+      description: 'Update a news article by ID.'
+      operationId: 2e3a3ce741f0f17ea2d38cf0c0479405
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'The news article ID.'
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewsInput'
+      responses:
+        '200':
+          description: 'Đã cập nhật'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '404':
+          description: 'Không tìm thấy bài viết'
+        '409':
+          description: 'Slug đã được sử dụng'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+      security:
+        -
+          sessionCookie: []
+    delete:
+      tags:
+        - News
+      summary: 'Xóa bài viết (kèm bình luận)'
+      operationId: c516e1c7995edae683bc2f6a0f7e70b8
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'Đã cập nhật'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '404':
+          description: 'Không tìm thấy bài viết'
+      security:
+        -
+          sessionCookie: []
+  /api/orders:
+    get:
+      tags:
+        - Orders
+      summary: 'Lấy danh sách đơn hàng của tôi'
+      description: 'Khách hàng xem danh sách đơn hàng của chính mình, hỗ trợ lọc trạng thái và phân trang.'
+      operationId: d973d1665b4e59fad9426b21d9884e73
+      parameters:
+        -
+          name: status
+          in: query
+          description: 'Lọc theo trạng thái đơn hàng'
+          required: false
+          schema:
+            type: string
+            enum:
+              - pending
+              - confirmed
+              - processing
+              - shipped
+              - completed
+              - cancelled
+        -
+          name: page
+          in: query
+          description: 'Trang hiện tại'
+          required: false
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        -
+          name: limit
+          in: query
+          description: 'Số đơn hàng mỗi trang'
+          required: false
+          schema:
+            type: integer
+            default: 10
+            maximum: 100
+            minimum: 1
+      responses:
+        '200':
+          description: 'Lấy danh sách đơn hàng thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          sessionCookie: []
+    post:
+      tags:
+        - Orders
+      summary: 'Đặt hàng'
+      description: 'Tạo đơn hàng từ giỏ hàng hiện tại của khách hàng đang đăng nhập. Thông tin sản phẩm, đơn giá và số lượng được kiểm tra lại ở phía máy chủ.'
+      operationId: e6bf27cd3d8ef59adc4019d6e9764b6c
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - customer_name
+                - customer_email
+                - customer_phone
+                - shipping_address
+              properties:
+                customer_name:
+                  type: string
+                  example: 'Nguyễn Văn An'
+                customer_email:
+                  type: string
+                  format: email
+                  example: an@example.com
+                customer_phone:
+                  type: string
+                  example: '0901234567'
+                shipping_address:
+                  type: string
+                  example: '123 Nguyễn Trãi, Quận 1, TP. Hồ Chí Minh'
+                customer_note:
+                  type: string
+                  example: 'Giao hàng giờ hành chính.'
+                  nullable: true
+                payment_method:
+                  type: string
+                  example: cod
+                  default: cod
+                  enum: [cod, bank_transfer, other]
+              type: object
+      responses:
+        '201':
+          description: 'Đặt hàng thành công'
+        '400':
+          description: 'Dữ liệu không hợp lệ hoặc giỏ hàng trống'
+        '401':
+          description: 'Chưa đăng nhập'
+        '409':
+          description: 'Sản phẩm không đủ tồn kho hoặc không còn kinh doanh'
+        '422':
+          description: 'Thông tin đặt hàng không hợp lệ'
+      security:
+        -
+          sessionCookie: []
+  '/api/orders/{id}':
+    get:
+      tags:
+        - Orders
+      summary: 'Xem chi tiết đơn hàng'
+      description: 'Chỉ khách hàng sở hữu đơn hàng mới được xem chi tiết đơn hàng đó.'
+      operationId: af9ef43e8b04b5de6d07f08160e7ec08
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID đơn hàng'
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 'Lấy chi tiết đơn hàng thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền xem đơn hàng'
+        '404':
+          description: 'Không tìm thấy đơn hàng'
+      security:
+        -
+          sessionCookie: []
+  '/api/orders/{id}/cancel':
+    post:
+      tags:
+        - Orders
+      summary: 'Hủy đơn hàng'
+      description: 'Khách hàng chỉ được hủy đơn hàng thuộc sở hữu của mình và đang ở trạng thái pending.'
+      operationId: fea4db9c9163ad616a14a52f685754a4
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID đơn hàng cần hủy'
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 'Hủy đơn hàng thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền hủy đơn hàng'
+        '404':
+          description: 'Không tìm thấy đơn hàng'
+        '422':
+          description: 'Đơn hàng không thể hủy'
+      security:
+        -
+          sessionCookie: []
+  /api/admin/orders:
+    get:
+      tags:
+        - Orders
+      summary: 'Admin - Lấy danh sách đơn hàng'
+      description: 'Quản trị viên lấy danh sách đơn hàng, hỗ trợ lọc theo trạng thái, tìm kiếm theo mã đơn hàng, tên, email, số điện thoại khách hàng và phân trang.'
+      operationId: 278ca172eaab7f63d539ea7a7e4894cf
+      parameters:
+        -
+          name: status
+          in: query
+          description: 'Lọc theo trạng thái đơn hàng'
+          required: false
+          schema:
+            type: string
+            example: pending
+            enum:
+              - pending
+              - confirmed
+              - processing
+              - shipped
+              - completed
+              - cancelled
+        -
+          name: search
+          in: query
+          description: 'Tìm theo mã đơn hàng, tên, email hoặc số điện thoại khách hàng'
+          required: false
+          schema:
+            type: string
+            example: ORD20261109001
+        -
+          name: page
+          in: query
+          description: 'Trang hiện tại'
+          required: false
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        -
+          name: limit
+          in: query
+          description: 'Số đơn hàng mỗi trang'
+          required: false
+          schema:
+            type: integer
+            default: 10
+            maximum: 100
+            minimum: 1
+      responses:
+        '200':
+          description: 'Lấy danh sách đơn hàng thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Lấy danh sách đơn hàng thành công.' }
+                  data: { properties: { orders: { type: array, items: { properties: { id: { type: integer, example: 1 }, order_code: { type: string, example: ORD20261109001 }, user_id: { type: integer, example: 5 }, customer_name: { type: string, example: 'Nguyễn Văn An' }, customer_email: { type: string, example: an@example.com }, customer_phone: { type: string, example: '0901234567' }, shipping_address: { type: string, example: '123 Nguyễn Trãi, Quận 1' }, customer_note: { type: string, example: 'Giao giờ hành chính', nullable: true }, subtotal: { type: number, example: 1500000 }, shipping_fee: { type: number, example: 0 }, discount_amount: { type: number, example: 0 }, total_amount: { type: number, example: 1500000 }, payment_method: { type: string, example: cod }, payment_status: { type: string, example: unpaid }, order_status: { type: string, example: pending }, placed_at: { type: string, example: '2026-11-09 08:30:00' }, created_at: { type: string, example: '2026-11-09 08:30:00' }, updated_at: { type: string, example: '2026-11-09 08:30:00' } }, type: object } }, items: { description: 'Danh sách đơn hàng, tương tự orders', type: array, items: { type: object } }, sales: { description: 'Tổng hợp đơn hoàn thành theo bộ lọc, trên tất cả các trang', properties: { completed_count: { type: integer, example: 12 }, completed_amount: { type: string, example: '12000000.00' } }, type: object }, pagination: { properties: { current_page: { type: integer, example: 1 }, per_page: { type: integer, example: 10 }, total: { type: integer, example: 25 }, last_page: { type: integer, example: 3 } }, type: object } }, type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền truy cập'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/orders/{id}':
+    get:
+      tags:
+        - Orders
+      summary: 'Admin - Xem chi tiết đơn hàng'
+      description: 'Quản trị viên xem thông tin chi tiết đơn hàng và danh sách sản phẩm thuộc đơn hàng.'
+      operationId: 94455465fbeb2935f52212889561c4bb
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID đơn hàng'
+          required: true
+          schema:
+            type: integer
+            example: 1
+            minimum: 1
+      responses:
+        '200':
+          description: 'Lấy chi tiết đơn hàng thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Lấy chi tiết đơn hàng thành công.' }
+                  data: { properties: { order: { properties: { id: { type: integer, example: 1 }, order_code: { type: string, example: ORD20261109001 }, user_id: { type: integer, example: 5 }, customer_name: { type: string, example: 'Nguyễn Văn An' }, customer_email: { type: string, example: an@example.com }, customer_phone: { type: string, example: '0901234567' }, shipping_address: { type: string, example: '123 Nguyễn Trãi, Quận 1' }, customer_note: { type: string, example: 'Giao hàng giờ hành chính', nullable: true }, subtotal: { type: number, example: 1500000 }, shipping_fee: { type: number, example: 0 }, discount_amount: { type: number, example: 0 }, total_amount: { type: number, example: 1500000 }, payment_method: { type: string, example: cod }, payment_status: { type: string, example: unpaid }, order_status: { type: string, example: pending }, placed_at: { type: string, example: '2026-11-09 08:30:00' }, created_at: { type: string, example: '2026-11-09 08:30:00' }, updated_at: { type: string, example: '2026-11-09 08:30:00' } }, type: object }, items: { type: array, items: { properties: { id: { type: integer, example: 1 }, order_id: { type: integer, example: 1 }, product_id: { type: integer, example: 10, nullable: true }, product_name: { type: string, example: 'Sofa phòng khách' }, product_sku: { type: string, example: SOFA-001 }, unit_price: { type: number, example: 1500000 }, quantity: { type: integer, example: 1 }, line_total: { type: number, example: 1500000 } }, type: object } } }, type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền truy cập'
+        '404':
+          description: 'Không tìm thấy đơn hàng'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/orders/{id}/status':
+    patch:
+      tags:
+        - Orders
+      summary: 'Admin - Cập nhật trạng thái đơn hàng'
+      description: 'Quản trị viên cập nhật trạng thái đơn hàng. Trạng thái được kiểm tra theo quy trình xử lý đơn hàng.'
+      operationId: 1d66a8a4e743f3ede3a6bd9ebb402705
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'ID đơn hàng'
+          required: true
+          schema:
+            type: integer
+            example: 1
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - status
+              properties:
+                status:
+                  description: 'Trạng thái mới của đơn hàng'
+                  type: string
+                  example: confirmed
+                  enum: [confirmed, processing, shipped, completed, cancelled]
+              type: object
+            example:
+              status: confirmed
+      responses:
+        '200':
+          description: 'Cập nhật trạng thái đơn hàng thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Cập nhật trạng thái đơn hàng thành công.' }
+                  data: { properties: { order: { properties: { id: { type: integer, example: 1 }, order_code: { type: string, example: ORD20261109001 }, order_status: { type: string, example: confirmed } }, type: object } }, type: object }
+                type: object
+        '400':
+          description: 'Dữ liệu không hợp lệ'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền truy cập'
+        '404':
+          description: 'Không tìm thấy đơn hàng'
+        '409':
+          description: 'Không thể chuyển sang trạng thái mới'
+        '422':
+          description: 'Thiếu trạng thái đơn hàng'
+        '500':
+          description: 'Lỗi máy chủ'
+      security:
+        -
+          sessionCookie: []
+  /api/pages:
+    get:
+      tags:
+        - Home
+      summary: 'Nội dung công khai của trang chủ / liên hệ'
+      description: 'Lấy nhiều khu vực nội dung đã xuất bản một lúc. Khu vực chưa có hoặc chưa xuất bản sẽ bị bỏ qua.'
+      operationId: 0f5e54528da1288a34b76676ccdf4775
+      parameters:
+        -
+          name: keys
+          in: query
+          description: 'Danh sách page key, phân cách bằng dấu phẩy'
+          schema:
+            type: string
+            default: 'home_banner,home_intro,contact_info'
+          example: 'home_banner,home_intro,contact_info'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { pages: { description: 'Map pageKey → PageContent', type: object, additionalProperties: { $ref: '#/components/schemas/PageContent' } } }, type: object }
+                type: object
+  /api/admin/pages:
+    get:
+      tags:
+        - Home
+      summary: 'Tất cả khu vực nội dung (admin)'
+      description: 'Trả về mọi page key được phép, kể cả khu vực chưa tạo (giá trị null).'
+      operationId: 2fa236c0e0689e2139216262e5d90794
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { pages: { type: object, additionalProperties: { oneOf: [{ $ref: '#/components/schemas/PageContent' }, { type: object, nullable: true, enum: [null] }] } } }, type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/pages/{key}':
+    put:
+      tags:
+        - Home
+      summary: 'Tạo hoặc cập nhật một khu vực nội dung'
+      description: 'Với contact_info và site_info, trường content là chuỗi JSON (VD: {"address":"...","phone":"...","email":"...","hours":"..."}).'
+      operationId: eba029e8a99365aa25f471af5a138fb5
+      parameters:
+        -
+          name: key
+          in: path
+          required: true
+          schema:
+            type: string
+            enum:
+              - home_banner
+              - home_intro
+              - home_banner_en
+              - home_intro_en
+              - home_cta
+              - contact_info
+              - site_info
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PageContentInput'
+      responses:
+        '200':
+          description: 'Đã lưu'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Đã lưu nội dung.' }
+                  data: { properties: { page: { $ref: '#/components/schemas/PageContent' } }, type: object }
+                type: object
+        '404':
+          description: 'Khu vực không tồn tại'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      security:
+        -
+          sessionCookie: []
+  /api/products:
+    get:
+      tags:
+        - Products
+      summary: 'Lấy danh sách sản phẩm công khai'
+      description: 'Lấy danh sách sản phẩm đã xuất bản, hỗ trợ tìm kiếm, lọc theo danh mục, sắp xếp và phân trang.'
+      operationId: d8b66460045ebef61865b3092cfa1549
+      parameters:
+        -
+          name: keyword
+          in: query
+          description: 'Từ khóa tìm kiếm sản phẩm'
+          required: false
+          schema:
+            type: string
+        -
+          name: categoryId
+          in: query
+          description: 'ID danh mục sản phẩm'
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+        -
+          name: sortBy
+          in: query
+          description: 'Trường sắp xếp'
+          required: false
+          schema:
+            type: string
+            example: created_at
+            default: created_at
+        -
+          name: sortOrder
+          in: query
+          description: 'Thứ tự sắp xếp'
+          required: false
+          schema:
+            type: string
+            default: desc
+            enum:
+              - asc
+              - desc
+        -
+          name: page
+          in: query
+          description: 'Trang hiện tại'
+          required: false
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        -
+          name: limit
+          in: query
+          description: 'Số sản phẩm mỗi trang (tối đa 100)'
+          required: false
+          schema:
+            type: integer
+            default: 10
+            maximum: 100
+            minimum: 1
+      responses:
+        '200':
+          description: 'Lấy danh sách sản phẩm thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: 'Lấy danh sách sản phẩm thành công.' }
+                  data: { type: object, additionalProperties: true }
+                type: object
+        '500':
+          description: 'Lỗi máy chủ'
+  '/api/products/{id}':
+    get:
+      tags:
+        - Products
+      summary: 'Lấy chi tiết sản phẩm'
+      description: 'Lấy thông tin sản phẩm đã xuất bản, danh sách ảnh chi tiết và thông số kỹ thuật động theo danh mục.'
+      operationId: 739801546a868239e046e21a0e7a2739
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 'Lấy thông tin sản phẩm thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string }
+                  data: { type: object, additionalProperties: true }
+                type: object
+        '404':
+          description: 'Không tìm thấy sản phẩm'
+  /api/admin/products:
+    get:
+      tags:
+        - Products
+      summary: 'Lấy danh sách sản phẩm quản trị'
+      description: 'Admin xem toàn bộ sản phẩm, bao gồm cả sản phẩm chưa xuất bản. Hỗ trợ tìm kiếm, lọc, sắp xếp và phân trang.'
+      operationId: a6c8e39c826e7497568af95588f24e6c
+      parameters:
+        -
+          name: keyword
+          in: query
+          description: 'Tìm theo từ khóa sản phẩm'
+          required: false
+          schema:
+            type: string
+        -
+          name: categoryId
+          in: query
+          description: 'Lọc theo ID danh mục'
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+        -
+          name: status
+          in: query
+          description: 'Trạng thái sản phẩm'
+          required: false
+          schema:
+            type: string
+            example: published
+            enum:
+              - draft
+              - published
+              - hidden
+        -
+          name: sortBy
+          in: query
+          description: 'Trường sắp xếp'
+          required: false
+          schema:
+            type: string
+            default: created_at
+        -
+          name: sortOrder
+          in: query
+          description: 'Thứ tự sắp xếp'
+          required: false
+          schema:
+            type: string
+            default: desc
+            enum:
+              - asc
+              - desc
+        -
+          name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        -
+          name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+            maximum: 100
+            minimum: 1
+      responses:
+        '200':
+          description: 'Lấy danh sách sản phẩm thành công'
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string }
+                  data: { type: object, additionalProperties: true }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+      security:
+        -
+          bearerAuth: []
+    post:
+      tags:
+        - Products
+      summary: 'Thêm sản phẩm mới'
+      description: 'Tạo sản phẩm mới với ảnh đại diện bắt buộc và danh sách ảnh chi tiết tùy chọn.'
+      operationId: f6526ed16854eb28c8fd37af16de6b7b
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              required:
+                - product
+                - thumbnail
+              properties:
+                product:
+                  description: 'Nhập toàn bộ thông tin sản phẩm dưới dạng JSON.'
+                  type: string
+                  example: '{"name":"Sofa Góc L Scandinavian","slug":"sofa-goc-l-scandinavian","sku":"SOFA-005","category_id":1,"short_description":"Sofa góc L phong cách Scandinavian màu kem.","description":"Sofa Scandinavian được thiết kế theo phong cách Bắc Âu tối giản, màu kem nhẹ nhàng, kiểu dáng thanh lịch và đệm ngồi rộng rãi. Phù hợp với nhiều phong cách nội thất.","price":26900000,"stock_quantity":15,"status":"published","specifications":[{"attribute_id":1,"value":"Vải bố"},{"attribute_id":2,"value":"220"}]}'
+                thumbnail:
+                  description: 'Ảnh đại diện sản phẩm (bắt buộc).'
+                  type: string
+                  format: binary
+                'images[]':
+                  description: 'Danh sách ảnh chi tiết (không bắt buộc).'
+                  type: array
+                  items: { type: string, format: binary }
+              type: object
+      responses:
+        '201':
+          description: 'Thêm sản phẩm thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+        '409':
+          description: 'Slug hoặc SKU đã tồn tại'
+      security:
+        -
+          bearerAuth: []
+  '/api/admin/products/{id}':
+    get:
+      tags:
+        - Products
+      summary: 'Lấy chi tiết sản phẩm dành cho Admin'
+      description: 'Admin có thể xem chi tiết sản phẩm ở mọi trạng thái: draft, published, hidden.'
+      operationId: 33f33bab731aa4ea63513352f70725f5
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 'Lấy thông tin sản phẩm thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy sản phẩm'
+      security:
+        -
+          bearerAuth: []
+    put:
+      tags:
+        - Products
+      summary: 'Cập nhật sản phẩm'
+      operationId: f08789da12739e3bea66dcba8556cd64
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                  example: 'Sofa phòng khách'
+                slug:
+                  type: string
+                sku:
+                  type: string
+                category_id:
+                  type: integer
+                  nullable: true
+                short_description:
+                  type: string
+                  nullable: true
+                description:
+                  type: string
+                  nullable: true
+                price:
+                  type: number
+                  format: float
+                stock_quantity:
+                  type: integer
+                status:
+                  type: string
+                  enum: [draft, published, inactive]
+                specifications:
+                  description: 'Danh sách thông số; khi gửi trường này, toàn bộ giá trị thông số cũ sẽ được thay thế.'
+                  type: array
+                  items: { required: [attribute_id, value], properties: { attribute_id: { type: integer, example: 1 }, value: { type: string, example: '220' } }, type: object }
+              type: object
+      responses:
+        '200':
+          description: 'Cập nhật sản phẩm thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy sản phẩm'
+        '409':
+          description: 'Slug hoặc SKU đã tồn tại'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+      security:
+        -
+          bearerAuth: []
+    delete:
+      tags:
+        - Products
+      summary: 'Xóa sản phẩm'
+      operationId: d2484fc005c9535b0d157d1ec537e999
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 'Xóa sản phẩm thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy sản phẩm'
+      security:
+        -
+          bearerAuth: []
+  '/api/admin/products/{id}/thumbnail':
+    post:
+      tags:
+        - Products
+      summary: 'Cập nhật ảnh đại diện sản phẩm'
+      operationId: 7101d2632bcdc3db7266a97b98aedcba
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              required:
+                - thumbnail
+              properties:
+                thumbnail:
+                  type: string
+                  format: binary
+              type: object
+      responses:
+        '200':
+          description: 'Cập nhật ảnh đại diện thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy sản phẩm'
+        '422':
+          description: 'File ảnh không hợp lệ'
+      security:
+        -
+          bearerAuth: []
+  '/api/admin/products/{id}/images':
+    post:
+      tags:
+        - Products
+      summary: 'Thêm ảnh chi tiết sản phẩm'
+      operationId: 44230f5485efdebdd161d2fb3c080e46
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              required:
+                - images
+              properties:
+                'images[]':
+                  type: array
+                  items: { type: string, format: binary }
+              type: object
+      responses:
+        '201':
+          description: 'Thêm ảnh chi tiết thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy sản phẩm'
+        '422':
+          description: 'File ảnh không hợp lệ'
+      security:
+        -
+          bearerAuth: []
+  '/api/admin/products/{id}/images/{imageId}':
+    delete:
+      tags:
+        - Products
+      summary: 'Xóa ảnh chi tiết sản phẩm'
+      operationId: 100f1f90bd71e9fc95708254e55b4a35
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+        -
+          name: imageId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: 'Xóa ảnh sản phẩm thành công'
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền Admin'
+        '404':
+          description: 'Không tìm thấy sản phẩm hoặc ảnh'
+      security:
+        -
+          bearerAuth: []
+  '/api/products/{productId}/reviews':
+    get:
+      tags:
+        - 'Product Reviews'
+      summary: 'Đánh giá đã duyệt của sản phẩm'
+      description: 'Trả về danh sách đánh giá đã duyệt, điểm trung bình, phân bố số sao và đánh giá của tài khoản đang đăng nhập (nếu có).'
+      operationId: b1102e51b7bcb05b177ef5908f21fbe3
+      parameters:
+        -
+          name: productId
+          in: path
+          required: true
+          schema:
+            type: integer
+        -
+          name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        -
+          name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+            maximum: 50
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: OK }
+                  data: { properties: { items: { type: array, items: { $ref: '#/components/schemas/ProductReview' } }, summary: { $ref: '#/components/schemas/ReviewSummary' }, myReview: { oneOf: [{ $ref: '#/components/schemas/ProductReview' }, { type: object, nullable: true, enum: [null] }] }, pagination: { $ref: '#/components/schemas/Pagination' } }, type: object }
+                type: object
+        '404':
+          description: 'Không tìm thấy sản phẩm'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+    post:
+      tags:
+        - 'Product Reviews'
+      summary: 'Gửi hoặc cập nhật đánh giá sản phẩm'
+      description: 'Cần đăng nhập. Mỗi tài khoản có một đánh giá cho mỗi sản phẩm; gửi lại sẽ cập nhật và chuyển về trạng thái chờ duyệt.'
+      operationId: 974160532611ac68f365902de502d8fc
+      parameters:
+        -
+          name: productId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - rating
+                - content
+              properties:
+                rating:
+                  type: integer
+                  example: 5
+                  maximum: 5
+                  minimum: 1
+                content:
+                  type: string
+                  example: 'Sofa êm, màu đẹp như hình.'
+                  maxLength: 2000
+              type: object
+      responses:
+        '201':
+          description: 'Đã gửi, chờ duyệt'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '200':
+          description: 'Đã cập nhật, chờ duyệt lại'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '401':
+          description: 'Chưa đăng nhập'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          description: 'Không tìm thấy sản phẩm'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '422':
+          description: 'Dữ liệu không hợp lệ'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+      security:
+        -
+          sessionCookie: []
+  /api/admin/product-reviews:
+    get:
+      tags:
+        - 'Product Reviews'
+      summary: 'Danh sách đánh giá sản phẩm (admin)'
+      operationId: cb60a6fbee289a74673d1c9ed5b23c2c
+      parameters:
+        -
+          name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        -
+          name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+            maximum: 50
+        -
+          name: status
+          in: query
+          schema:
+            type: string
+            enum:
+              - pending
+              - approved
+              - hidden
+              - rejected
+        -
+          name: rating
+          in: query
+          schema:
+            type: integer
+            maximum: 5
+            minimum: 1
+        -
+          name: search
+          in: query
+          description: 'Tìm theo nội dung, người gửi, tên sản phẩm'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                properties:
+                  success: { type: boolean, example: true }
+                  data: { properties: { items: { type: array, items: { $ref: '#/components/schemas/ProductReview' } }, counts: { type: object, example: { pending: 3, approved: 10, hidden: 0, rejected: 1 } }, pagination: { $ref: '#/components/schemas/Pagination' } }, type: object }
+                type: object
+        '401':
+          description: 'Chưa đăng nhập'
+        '403':
+          description: 'Không có quyền'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/product-reviews/{id}/status':
+    patch:
+      tags:
+        - 'Product Reviews'
+      summary: 'Duyệt / ẩn / từ chối đánh giá'
+      operationId: 7cab31dbb5c4596c1a9fce41d9aedbd5
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModerationStatusInput'
+      responses:
+        '200':
+          description: 'Đã cập nhật'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '404':
+          description: 'Không tìm thấy'
+        '422':
+          description: 'Trạng thái không hợp lệ'
+      security:
+        -
+          sessionCookie: []
+  '/api/admin/product-reviews/{id}':
+    delete:
+      tags:
+        - 'Product Reviews'
+      summary: 'Xóa đánh giá'
+      operationId: 178436ef1964d232407d492ab44a2f23
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'Đã xóa'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiMessage'
+        '404':
+          description: 'Không tìm thấy'
+      security:
+        -
+          sessionCookie: []
+components:
+  schemas:
+    ApiMessage:
+      properties:
+        success:
+          description: "Các schema dùng chung cho Swagger của Home (page contents), News, Comment,\nContact và Product Review. Chỉ chứa khai báo tài liệu, không có logic."
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: OK
+        data:
+          type: object
+      type: object
+    ApiError:
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+          example: 'Dữ liệu không hợp lệ.'
+        data:
+          properties:
+            errors:
+              type: object
+              example:
+                content: 'Vui lòng nhập nội dung.'
+          type: object
+      type: object
+    Pagination:
+      properties:
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 10
+        totalItems:
+          type: integer
+          example: 24
+        totalPages:
+          type: integer
+          example: 3
+      type: object
+    PageContent:
+      properties:
+        pageKey:
+          type: string
+          example: home_banner
+          enum:
+            - home_banner
+            - home_intro
+            - home_banner_en
+            - home_intro_en
+            - home_cta
+            - contact_info
+            - site_info
+        title:
+          type: string
+          example: 'Nội thất cho tổ ấm của bạn'
+        content:
+          description: 'Văn bản; với contact_info/site_info là chuỗi JSON'
+          type: string
+          example: 'Thiết kế gỗ tự nhiên cho mọi không gian.'
+        imagePath:
+          type: string
+          example: 'https://res.cloudinary.com/demo/image/upload/banner.jpg'
+          nullable: true
+        metaTitle:
+          type: string
+          nullable: true
+        metaDescription:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum:
+            - draft
+            - published
+      type: object
+    PageContentInput:
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          example: 'Nội thất cho tổ ấm của bạn'
+          maxLength: 250
+        content:
+          type: string
+          example: 'Thiết kế gỗ tự nhiên cho mọi không gian.'
+        image_path:
+          type: string
+          example: 'https://res.cloudinary.com/demo/image/upload/banner.jpg'
+        meta_title:
+          type: string
+          maxLength: 255
+        meta_description:
+          type: string
+          maxLength: 500
+        status:
+          type: string
+          default: published
+          enum:
+            - draft
+            - published
+      type: object
+    News:
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: '5 cách chọn sofa cho phòng khách nhỏ'
+        slug:
+          type: string
+          example: 5-cach-chon-sofa-cho-phong-khach-nho
+        categoryId:
+          type: integer
+          example: 1
+          nullable: true
+        summary:
+          type: string
+          nullable: true
+        content:
+          type: string
+        thumbnailImage:
+          type: string
+          nullable: true
+        metaTitle:
+          type: string
+          nullable: true
+        metaDescription:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum:
+            - draft
+            - published
+            - archived
+        publishedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      type: object
+    NewsInput:
+      required:
+        - title
+        - slug
+        - content
+      properties:
+        title:
+          type: string
+          example: '5 cách chọn sofa cho phòng khách nhỏ'
+          maxLength: 250
+        slug:
+          type: string
+          pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+          example: 5-cach-chon-sofa-cho-phong-khach-nho
+          maxLength: 280
+        categoryId:
+          type: integer
+          example: 1
+          nullable: true
+        summary:
+          type: string
+          maxLength: 1000
+        content:
+          type: string
+          example: 'Đoạn 1...\n\nĐoạn 2...'
+        thumbnailImage:
+          type: string
+          example: 'https://res.cloudinary.com/demo/image/upload/news.jpg'
+          maxLength: 500
+        metaTitle:
+          type: string
+          maxLength: 255
+        metaDescription:
+          type: string
+          maxLength: 500
+        status:
+          type: string
+          default: draft
+          enum:
+            - draft
+            - published
+            - archived
+      type: object
+    NewsCategory:
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: 'Cảm hứng thiết kế'
+        slug:
+          type: string
+          example: cam-hung-thiet-ke
+        description:
+          type: string
+          nullable: true
+        sortOrder:
+          type: integer
+          example: 0
+        status:
+          type: string
+          enum:
+            - active
+            - inactive
+      type: object
+    NewsCategoryInput:
+      required:
+        - name
+        - slug
+      properties:
+        name:
+          type: string
+          example: 'Cảm hứng thiết kế'
+          maxLength: 150
+        slug:
+          type: string
+          example: cam-hung-thiet-ke
+          maxLength: 180
+        description:
+          type: string
+        sortOrder:
+          type: integer
+          example: 0
+        status:
+          type: string
+          default: active
+          enum:
+            - active
+            - inactive
+      type: object
+    Comment:
+      properties:
+        id:
+          type: integer
+          example: 1
+        postId:
+          type: integer
+          example: 1
+        postTitle:
+          type: string
+          example: '5 cách chọn sofa cho phòng khách nhỏ'
+        name:
+          type: string
+          example: 'Nguyễn Văn A'
+        content:
+          type: string
+          example: 'Bài viết rất hữu ích!'
+        status:
+          type: string
+          enum:
+            - pending
+            - approved
+            - hidden
+            - rejected
+        date:
+          type: string
+          format: date-time
+      type: object
+    ModerationStatusInput:
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          example: approved
+          enum:
+            - pending
+            - approved
+            - hidden
+            - rejected
+      type: object
+    ProductReview:
+      properties:
+        id:
+          type: integer
+          example: 1
+        productId:
+          type: integer
+          example: 3
+        productName:
+          type: string
+          example: 'Sofa Góc L Premium Beige'
+        userId:
+          type: integer
+          example: 5
+        name:
+          type: string
+          example: 'Trần Thị B'
+        rating:
+          type: integer
+          example: 5
+          maximum: 5
+          minimum: 1
+        content:
+          type: string
+          example: 'Sofa êm, giao hàng nhanh.'
+        status:
+          type: string
+          enum:
+            - pending
+            - approved
+            - hidden
+            - rejected
+        date:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      type: object
+    ReviewSummary:
+      properties:
+        average:
+          type: number
+          format: float
+          example: 4.5
+        total:
+          type: integer
+          example: 12
+        distribution:
+          type: object
+          example:
+            '5': 8
+            '4': 3
+            '3': 1
+            '2': 0
+            '1': 0
+      type: object
+    ContactMessage:
+      properties:
+        id:
+          type: integer
+          example: 1
+        fullName:
+          type: string
+          example: 'Nguyễn Văn A'
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+          nullable: true
+        subject:
+          type: string
+        message:
+          type: string
+        status:
+          type: string
+          enum:
+            - unread
+            - read
+            - replied
+            - archived
+        adminReply:
+          type: string
+          nullable: true
+        repliedBy:
+          type: integer
+          nullable: true
+        repliedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      type: object
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      description: 'Phiên đăng nhập PHP; đăng nhập qua /api/auth/login trước khi gọi API cần quyền.'
+      name: PHPSESSID
+      in: cookie
+    bearerAuth:
+      type: http
+      bearerFormat: JWT
+      scheme: bearer
+tags:
+  -
+    name: Cart
+    description: 'API quản lý giỏ hàng của người dùng'
+  -
+    name: Orders
+    description: 'Quản lý đơn hàng của khách hàng'
+  -
+    name: Products
+    description: 'Quản lý và tra cứu sản phẩm'
+  -
+    name: Home
+    description: 'Nội dung trang chủ và thông tin liên hệ (page contents)'
+  -
+    name: News
+    description: 'Tin tức công khai và quản trị bài viết'
+  -
+    name: 'News Categories'
+    description: 'Danh mục tin tức'
+  -
+    name: Comments
+    description: 'Bình luận tin tức và kiểm duyệt'
+  -
+    name: 'Product Reviews'
+    description: 'Đánh giá và bình luận sản phẩm'
+  -
+    name: Contact
+    description: 'Form liên hệ và quản lý yêu cầu liên hệ'
+  -
+    name: Authentication
+    description: Authentication
+  -
+    name: 'Category Attributes'
+    description: 'Category Attributes'
+  -
+    name: Categories
+    description: Categories
+  -
+    name: Media
+    description: Media

@@ -1,0 +1,7 @@
+/* ADM-18 Quản lý bình luận & đánh giá */
+.comment-management .management-page__actions {
+  align-self: center;
+}
+.comment-management .content-table td .star-rating {
+  justify-self: start;
+}

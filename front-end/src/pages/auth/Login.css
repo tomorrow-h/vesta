@@ -1,0 +1,382 @@
+@scope (.company-content) {
+.vesta-login-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 64px clamp(32px, 5vw, 76px) 78px;
+    background: #fff;
+}
+
+.vesta-login-form-wrapper {
+    width: 100%;
+    max-width: 390px;
+    margin: auto;
+}
+
+.vesta-login-heading {
+    margin-bottom: 36px;
+}
+
+.vesta-login-heading h1 {
+    margin-top: 13px;
+    color: #183b31;
+    font-family: var(--font-primary);
+    font-size: clamp(30px, 3vw, 38px);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.035em;
+}
+
+.vesta-login-heading p {
+    margin-top: 12px;
+    color: #818780;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.vesta-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 23px;
+}
+
+.vesta-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.vesta-form-group label {
+    color: #35423a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vesta-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    border: 1px solid #e7e8e3;
+    border-radius: 4px;
+    background: #fafaf8;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.vesta-input-wrapper:focus-within {
+    border-color: #8b9b87;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(24, 59, 49, 0.07);
+}
+
+.vesta-input-icon {
+    position: absolute;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    color: #929a90;
+    pointer-events: none;
+}
+
+.vesta-input-icon svg,
+.vesta-password-toggle svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.vesta-input-wrapper input {
+    width: 100%;
+    height: 52px;
+    padding: 0 48px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #29332e;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.vesta-input-wrapper input::placeholder {
+    color: #b1b5ae;
+}
+
+.vesta-input-wrapper input:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.vesta-password-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 48px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #9ba198;
+    transition: color 0.2s ease;
+}
+
+.vesta-password-toggle:hover {
+    color: #183b31;
+}
+
+.vesta-password-toggle:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.vesta-login-submit svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+}
+
+.vesta-login-submit {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 0 20px;
+    border: 1px solid #183b31;
+    border-radius: 4px;
+    background: #183b31;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: background 0.2s ease, border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.vesta-login-submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: #285344;
+    background: #285344;
+}
+
+.vesta-login-submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.vesta-button-spinner,
+.vesta-spinner {
+    width: 17px;
+    height: 17px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: vesta-spin 0.7s linear infinite;
+}
+
+@keyframes vesta-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   ERROR
+========================================= */
+
+.vesta-login-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 13px 14px;
+    border: 1px solid #f0d6d2;
+    border-radius: 4px;
+    background: #fff8f6;
+    color: #a74438;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.vesta-error-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d58a80;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =========================================
+   REGISTER / FOOTER
+========================================= */
+
+.vesta-login-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 34px 0 22px;
+}
+
+.vesta-login-divider span {
+    height: 1px;
+    flex: 1;
+    background: #eeeee9;
+}
+
+.vesta-login-divider small {
+    color: #a0a59d;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+}
+
+.vesta-register-text {
+    color: #838981;
+    text-align: center;
+    font-size: 11px;
+}
+
+.vesta-register-text a {
+    color: #183b31;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.vesta-register-text a:hover {
+    color: #b9955e;
+}
+
+.vesta-back-home {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: 34px auto 0;
+    color: #999f96;
+    font-size: 11px;
+    transition: color 0.2s ease;
+}
+
+.vesta-back-home:hover {
+    color: #183b31;
+}
+
+.vesta-back-home span {
+    font-size: 17px;
+}
+
+.vesta-login-footer {
+    position: absolute;
+    right: clamp(32px, 5vw, 76px);
+    bottom: 25px;
+    left: clamp(32px, 5vw, 76px);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #b0b4ad;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+}
+
+/* =========================================
+   MOBILE BRAND
+========================================= */
+
+.vesta-login-loading {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #f3f1ed;
+    color: #737b75;
+    font-family: var(--font-primary, sans-serif);
+    font-size: 12px;
+}
+
+.vesta-spinner {
+    width: 32px;
+    height: 32px;
+    border-color: rgba(24, 59, 49, 0.15);
+    border-top-color: #183b31;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .vesta-login-content {
+        padding-right: 32px;
+        padding-left: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .vesta-login-content {
+        flex: 1;
+        justify-content: flex-start;
+        padding: 28px 25px 85px;
+    }
+
+    .vesta-login-form-wrapper {
+        max-width: 440px;
+    }
+
+    .vesta-login-heading {
+        margin-bottom: 30px;
+    }
+
+    .vesta-login-heading h1 {
+        font-size: 32px;
+    }
+
+    .vesta-login-footer {
+        right: 25px;
+        bottom: 22px;
+        left: 25px;
+    }
+}
+
+@media (max-width: 380px) {
+    .vesta-login-content {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .vesta-login-heading h1 {
+        font-size: 29px;
+    }
+
+    .vesta-login-footer {
+        right: 18px;
+        left: 18px;
+        font-size: 7px;
+    }
+}
+}

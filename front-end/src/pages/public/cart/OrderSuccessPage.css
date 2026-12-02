@@ -1,0 +1,166 @@
+@scope (.company-content) {
+.order-success-page {
+    min-height: 75vh;
+    display: grid;
+    place-items: center;
+    padding: 60px 20px;
+    background: #f8f7f4;
+}
+
+.order-success-card {
+    width: min(620px, 100%);
+    padding: 48px;
+    border: 1px solid #eae7df;
+    background: #fff;
+    text-align: center;
+}
+
+.order-success-check {
+    display: grid;
+    place-items: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: #edf5ed;
+    color: #58845c;
+    font-size: 32px;
+}
+
+.order-success-eyebrow {
+    color: #a17b4a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.order-success-card h1 {
+    margin: 13px 0;
+    color: #292821;
+    font-family: var(--font-primary);
+    font-size: 34px;
+    font-weight: 400;
+}
+
+.order-success-description {
+    max-width: 430px;
+    margin: 0 auto;
+    color: #858176;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.order-success-code {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 18px;
+    background: #f8f6f1;
+    text-align: left;
+}
+
+.order-success-code span,
+.order-success-info span,
+.order-success-total span {
+    color: #898477;
+    font-size: 12px;
+}
+
+.order-success-code strong {
+    color: #a17b4a;
+    font-size: 15px;
+}
+
+.order-success-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 25px 0;
+    border-bottom: 1px solid #eeeae3;
+    text-align: left;
+}
+
+.order-success-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.order-success-info strong {
+    color: #37352e;
+    font-size: 13px;
+}
+
+.order-success-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 23px 0;
+}
+
+.order-success-total strong {
+    color: #a17b4a;
+    font-family: var(--font-primary);
+    font-size: 25px;
+}
+
+.order-success-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.order-success-actions a {
+    flex: 1;
+    padding: 15px 12px;
+    font-size: 12px;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.order-success-primary {
+    background: #292821;
+    color: white;
+}
+
+.order-success-primary:hover {
+    background: #a17b4a;
+}
+
+.order-success-secondary {
+    border: 1px solid #dedbd3;
+    color: #39372f;
+}
+
+.order-success-secondary:hover {
+    border-color: #a17b4a;
+    color: #a17b4a;
+}
+
+.order-success-demo {
+    display: block;
+    margin-top: 25px;
+    color: #aaa49a;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+    .order-success-card {
+        padding: 30px 20px;
+    }
+
+    .order-success-card h1 {
+        font-size: 28px;
+    }
+
+    .order-success-info {
+        grid-template-columns: 1fr;
+    }
+
+    .order-success-actions {
+        flex-direction: column;
+    }
+}
+}

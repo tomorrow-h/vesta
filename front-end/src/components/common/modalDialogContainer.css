@@ -1,0 +1,17 @@
+.modal-dialog__container {
+	position: fixed;
+	inset: 0;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	overflow-y: auto;
+	z-index: var(--z-index-99999);
+	backdrop-filter: blur(2px);
+	background: rgba(0, 0, 0, 0.35);
+	& > :where(*) {
+		position: relative;
+		inset: 50% auto auto 50%;
+		transform: translate(-50%, -50%);
+	}
+}
